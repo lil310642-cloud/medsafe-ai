@@ -1,0 +1,19 @@
+name: Unzip Medsafe
+on: workflow_dispatch
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and push
+        run: |
+          unzip -o medsafe.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Unzipped medsafe.zip"
+          git push
+
