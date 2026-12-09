@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root,
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.015 250);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.21 0.016 250);
+  --card-foreground: oklch(0.95 0.005 250);
+  --popover: oklch(0.21 0.016 250);
+  --popover-foreground: oklch(0.95 0.005 250);
+  --primary: oklch(0.64 0.22 25);
+  --primary-foreground: oklch(0.98 0.005 25);
+  --secondary: oklch(0.26 0.016 250);
+  --secondary-foreground: oklch(0.95 0.005 250);
+  --muted: oklch(0.26 0.016 250);
+  --muted-foreground: oklch(0.7 0.015 250);
+  --accent: oklch(0.8 0.15 75);
+  --accent-foreground: oklch(0.2 0.03 75);
+  --success: oklch(0.74 0.13 170);
+  --destructive: oklch(0.64 0.22 25);
+  --border: oklch(0.32 0.016 250);
+  --input: oklch(0.32 0.016 250);
+  --ring: oklch(0.64 0.22 25);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.leaflet-container {
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  font: 600 11px/1 var(--font-mono);
+  border: 1.5px solid var(--foreground);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 2px 6px oklch(0 0 0 / 0.5);
+}
+.map-hospital.is-best {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary-foreground);
+  transform: scale(1.25);
+}
+.map-ambulance {
+  border-radius: 999px;
+}
+.map-ambulance.is-available {
+  background: var(--success);
+  color: var(--background);
+  border-color: var(--background);
+}
+.map-ambulance.is-dispatched,
+.map-ambulance.is-transporting {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--background);
+  animation: pulse-ring 1.2s ease-out infinite;
+}
+.map-ambulance.is-maintenance {
+  opacity: 0.45;
+}
+.map-patient {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.map-patient span {
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--primary);
+  border: 2px solid var(--foreground);
+}
+.map-patient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  opacity: 0.4;
+  animation: ping 1.6s ease-out infinite;
+}
+
+@keyframes ping {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.8 0.15 75 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 10px oklch(0.8 0.15 75 / 0);
+  }
+}
+
+.map-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.4);
+}
